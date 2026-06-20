@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Kimia: Destilasi - Kelas XI Fase F</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom Scrollbar for content area */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        /* Tab Transitions */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #2563eb; /* text-blue-600 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen w-full overflow-hidden">
+
+    <!-- Main Container -->
+    <div class="flex flex-col md:flex-row h-full w-full">
+
+        <!-- KIRI: Area Materi & Interaktif (50%) -->
+        <div class="w-full md:w-1/2 h-[50vh] md:h-full flex flex-col bg-white shadow-xl z-10 relative">
+            
+            <!-- Header Profil & Judul -->
+            <header class="bg-gradient-to-r from-blue-700 to-blue-500 text-white p-5 shrink-0">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="bg-blue-800 text-xs font-bold px-2 py-1 rounded-full"><i class="fas fa-flask mr-1"></i> Kimia Kelas XI Fase F</span>
+                    <span class="text-xs opacity-80">Multimedia Pembelajaran Interaktif</span>
+                </div>
+                <h1 class="text-2xl font-bold mb-1">Destilasi (Penyulingan)</h1>
+                <p class="text-sm font-medium opacity-90"><i class="fas fa-chalkboard-teacher mr-1"></i> Ahmad Rafidi Sumar, S.Pd., M.Pd., Gr.</p>
+            </header>
+
+            <!-- Navigasi Tab -->
+            <nav class="flex px-4 pt-4 pb-2 gap-2 overflow-x-auto border-b border-slate-200 shrink-0 bg-slate-50">
+                <button onclick="openTab('tujuan')" id="btn-tujuan" class="tab-btn active px-4 py-2 rounded-lg font-semibold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap">
+                    <i class="fas fa-bullseye mr-2"></i> Tujuan
+                </button>
+                <button onclick="openTab('materi')" id="btn-materi" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap">
+                    <i class="fas fa-book-open mr-2"></i> Materi
+                </button>
+                <button onclick="openTab('soal')" id="btn-soal" class="tab-btn px-4 py-2 rounded-lg font-semibold text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 whitespace-nowrap">
+                    <i class="fas fa-pencil-alt mr-2"></i> Evaluasi
+                </button>
+            </nav>
+
+            <!-- Area Konten (Scrollable) -->
+            <main class="flex-1 overflow-y-auto p-6">
+                
+                <!-- Tab: Tujuan Pembelajaran -->
+                <div id="tujuan" class="tab-content active">
+                    <h2 class="text-xl font-bold text-blue-700 mb-4 border-b-2 border-blue-100 pb-2">Tujuan Pembelajaran</h2>
+                    <p class="mb-4 text-slate-600 leading-relaxed">Setelah mempelajari materi melalui Multimedia Interaktif ini, peserta didik diharapkan mampu:</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-0.5 mr-3">1</div>
+                            <p class="text-slate-700">Menganalisis prinsip dasar pemisahan campuran menggunakan metode destilasi berdasarkan perbedaan titik didih.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-0.5 mr-3">2</div>
+                            <p class="text-slate-700">Mengidentifikasi komponen-komponen rangkaian alat destilasi beserta fungsinya masing-masing melalui alat peraga 3D.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center shrink-0 mt-0.5 mr-3">3</div>
+                            <p class="text-slate-700">Memahami proses perubahan wujud zat yang terjadi selama proses destilasi berlangsung (penguapan dan pengembunan).</p>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <p class="text-sm text-yellow-800"><i class="fas fa-lightbulb mr-2"></i> <strong>Instruksi:</strong> Silakan eksplorasi materi di tab <strong>Materi</strong> sambil memperhatikan dan memutar model 3D alat destilasi yang ada di layar sebelah kanan!</p>
+                    </div>
+                </div>
+
+                <!-- Tab: Materi -->
+                <div id="materi" class="tab-content">
+                    <h2 class="text-xl font-bold text-blue-700 mb-4 border-b-2 border-blue-100 pb-2">Konsep Dasar Destilasi</h2>
+                    
+                    <div class="prose prose-slate max-w-none text-sm md:text-base text-justify">
+                        <p class="mb-4">
+                            <strong>Destilasi</strong> atau penyulingan adalah suatu metode pemisahan bahan kimia berdasarkan perbedaan kecepatan atau kemudahan menguap (volatilitas) bahan atau didefinisikan juga teknik pemisahan kimia yang berdasarkan perbedaan titik didih.
+                        </p>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500 mb-4">
+                            <h3 class="font-bold text-blue-800 mb-1">Prinsip Kerja Destilasi:</h3>
+                            <p class="text-blue-900 text-sm">
+                                Jika suatu campuran cairan dipanaskan, maka komponen yang memiliki titik didih lebih rendah akan menguap terlebih dahulu. Uap tersebut kemudian didinginkan kembali menjadi cairan yang disebut dengan <strong>Destilat</strong>.
+                            </p>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Komponen Alat Destilasi & Fungsinya:</h3>
+                        <p class="mb-3 text-sm text-slate-500 italic">Perhatikan model 3D di layar sebelah kanan untuk melihat bentuk alatnya.</p>
+                        
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm flex items-start">
+                                <i class="fas fa-fire-burner text-orange-500 text-xl w-8 pt-1"></i>
+                                <div>
+                                    <strong class="text-slate-700">Pemanas (Bunsen/Hotplate):</strong>
+                                    <p class="text-slate-600 text-sm">Memberikan energi panas untuk mendidihkan campuran.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm flex items-start">
+                                <i class="fas fa-flask text-blue-500 text-xl w-8 pt-1"></i>
+                                <div>
+                                    <strong class="text-slate-700">Labu Destilasi (Labu Alas Bulat):</strong>
+                                    <p class="text-slate-600 text-sm">Wadah untuk menyimpan campuran zat cair yang akan dipisahkan.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm flex items-start">
+                                <i class="fas fa-thermometer-half text-red-500 text-xl w-8 pt-1"></i>
+                                <div>
+                                    <strong class="text-slate-700">Termometer:</strong>
+                                    <p class="text-slate-600 text-sm">Mengukur suhu uap zat cair yang sedang menguap, untuk memastikan fraksi mana yang sedang terpisah.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm flex items-start">
+                                <i class="fas fa-icicles text-cyan-500 text-xl w-8 pt-1"></i>
+                                <div>
+                                    <strong class="text-slate-700">Kondensor (Pendingin Liebig):</strong>
+                                    <p class="text-slate-600 text-sm">Mengubah gas/uap kembali menjadi fase cair (kondensasi). Air dingin dialirkan dari bawah ke atas agar kondensor terisi penuh.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm flex items-start">
+                                <i class="fas fa-vial text-green-500 text-xl w-8 pt-1"></i>
+                                <div>
+                                    <strong class="text-slate-700">Erlenmeyer / Gelas Penampung:</strong>
+                                    <p class="text-slate-600 text-sm">Wadah untuk menampung cairan murni hasil destilasi (Destilat).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Soal / Evaluasi -->
+                <div id="soal" class="tab-content">
+                    <h2 class="text-xl font-bold text-blue-700 mb-4 border-b-2 border-blue-100 pb-2">Evaluasi Pemahaman</h2>
+                    
+                    <div id="quiz-container">
+                        <!-- Quiz will be rendered here by JavaScript -->
+                    </div>
+
+                    <div id="quiz-result" class="hidden text-center py-8">
+                        <i class="fas fa-award text-5xl text-yellow-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Selesai!</h3>
+                        <p class="text-lg text-slate-600 mb-4">Nilai Anda:</p>
+                        <div class="text-5xl font-bold text-blue-600 mb-6" id="score-display">100</div>
+                        <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-full transition-colors">
+                            <i class="fas fa-redo mr-2"></i> Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- KANAN: Area Alat Peraga 3D (50%) -->
+        <div class="w-full md:w-1/2 h-[50vh] md:h-full relative bg-slate-900 border-t-4 md:border-t-0 md:border-l-4 border-slate-300">
+            <!-- Overlay Info 3D -->
+            <div class="absolute top-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-lg z-10 border border-white/50 flex items-center justify-between pointer-events-none">
+                <div>
+                    <h3 class="font-bold text-slate-800 flex items-center"><i class="fas fa-cube text-blue-600 mr-2"></i> Alat Peraga 3D</h3>
+                    <p class="text-xs text-slate-600">Sentuh, geser, dan putar layar untuk mengeksplorasi alat.</p>
+                </div>
+            </div>
+            
+            <!-- iframe Assemblr 3D -->
+            <iframe 
+                src="https://asblr.com/f8QHojh" 
+                class="w-full h-full border-0" 
+                allowfullscreen 
+                allow="xr-spatial-tracking"
+                title="Alat Peraga 3D Destilasi">
+            </iframe>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Navigation Logic ---
+        function openTab(tabName) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected content and activate button
+            document.getElementById(tabName).classList.add('active');
+            document.getElementById('btn-' + tabName).classList.add('active');
+        }
+
+        // --- Quiz Logic ---
+        const questions = [
+            {
+                question: "Prinsip pemisahan campuran dengan metode destilasi didasarkan pada perbedaan...",
+                options: ["A. Ukuran partikel", "B. Titik didih", "C. Kelarutan", "D. Massa jenis"],
+                answer: 1 // Index of correct option (B)
+            },
+            {
+                question: "Pada rangkaian alat destilasi, proses perubahan wujud dari uap menjadi cairan (kondensasi) terjadi pada alat yang disebut...",
+                options: ["A. Labu destilasi", "B. Adaptor", "C. Kondensor", "D. Termometer"],
+                answer: 2 // (C)
+            },
+            {
+                question: "Fungsi termometer pada rangkaian alat destilasi adalah...",
+                options: ["A. Mengukur volume destilat", "B. Mengontrol suhu uap zat yang dipisahkan", "C. Memanaskan campuran cairan", "D. Mendinginkan uap air"],
+                answer: 1 // (B)
+            },
+            {
+                question: "Cairan murni hasil dari proses destilasi (yang ditampung di Erlenmeyer) disebut dengan...",
+                options: ["A. Filtrat", "B. Residu", "C. Destilat", "D. Ekstrak"],
+                answer: 2 // (C)
+            },
+            {
+                question: "Sistem sirkulasi air pendingin pada kondensor yang benar adalah air dialirkan dari...",
+                options: ["A. Atas ke bawah", "B. Bawah ke atas", "C. Tengah ke ujung", "D. Bebas dari mana saja"],
+                answer: 1 // (B)
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function renderQuestion() {
+            const container = document.getElementById('quiz-container');
+            if (currentQuestion >= questions.length) {
+                showResult();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            
+            let html = `
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm mb-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded">Soal ${currentQuestion + 1} dari ${questions.length}</span>
+                    </div>
+                    <p class="font-semibold text-slate-800 mb-4 text-lg">${q.question}</p>
+                    <div class="space-y-2">
+            `;
+
+            q.options.forEach((opt, index) => {
+                html += `
+                    <button onclick="checkAnswer(${index})" class="w-full text-left p-3 rounded border border-slate-300 hover:border-blue-500 hover:bg-blue-50 transition-colors text-slate-700 focus:outline-none">
+                        ${opt}
+                    </button>
+                `;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            if (selectedIndex === q.answer) {
+                score += 20; // 5 questions = 20 pts each for 100 max
+            }
+            currentQuestion++;
+            renderQuestion();
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            const scoreDisplay = document.getElementById('score-display');
+            scoreDisplay.innerText = score;
+            
+            if(score >= 80) {
+                scoreDisplay.className = "text-5xl font-bold text-green-500 mb-6";
+            } else if(score >= 60) {
+                scoreDisplay.className = "text-5xl font-bold text-yellow-500 mb-6";
+            } else {
+                scoreDisplay.className = "text-5xl font-bold text-red-500 mb-6";
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuestion();
+        }
+
+        // Initialize quiz
+        renderQuestion();
+
+    </script>
+</body>
+</html>
